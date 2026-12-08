@@ -24,7 +24,7 @@
 
 ## 👋 Hi, I'm Wael
 
-I'm a Data Analyst based in Lyon. I love making data speak: building dashboards, automating the boring stuff and helping teams take better decisions.
+I'm a Data Analyst. I love making data speak: building dashboards, automating the boring stuff and helping teams take better decisions.
 
 I wanted a portfolio that looks like me, so I built this one from scratch, page by page, with plain HTML, CSS and JavaScript. No template, no framework. It's a bit of a playground too: you'll find my CV, my skills, my story... and a few games I had fun making.
 
