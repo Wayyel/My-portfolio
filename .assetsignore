@@ -1,0 +1,8 @@
+# Fichiers du dépôt qui ne doivent pas être mis en ligne
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+docs
+node_modules

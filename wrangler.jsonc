@@ -1,0 +1,12 @@
+// Réglages Cloudflare : le site est servi tel quel (pas de build).
+{
+  "name": "my-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    // /pages/cv-interactif marche sans ".html"
+    "html_handling": "auto-trailing-slash",
+    // page introuvable -> 404.html
+    "not_found_handling": "404-page"
+  }
+}
