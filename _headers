@@ -1,0 +1,27 @@
+# En-têtes HTTP de sécurité (Cloudflare les lit automatiquement).
+# Si tu modifies un petit script écrit directement dans une page HTML (<script> sans src), son empreinte change :
+# il faut alors mettre à jour la liste sha256 ci-dessous, sinon le navigateur le bloque.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-6+d5wgc2uzMKrZtv4/73SryKBw/G07o9ojzNVwN86nw=' 'sha256-E7IEUrLDDPH+mY9kvHoAdCzOZwup4mYvugvtzVVUeD4=' 'sha256-T2c7gAIyTMW9rCtWT6X+PSYw3wYADWNnikzsQaWx1ac=' 'sha256-Ugu8g+X1l9vhVXYRQd+AwLzkUD1aUyZGAfyUteQxqoo=' 'sha256-mvOKOXrLkDNA1GtBWm7lrHWpf4l5ssLm8Onz1c/XHlQ=' 'sha256-nvXZSDc04UBeYCBuLdaGWCD5gFOjupZFJlk6F/Hghx8=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+# Polices et images : gardées en cache une semaine
+/assets/fonts/*
+  Cache-Control: public, max-age=604800
+/components/*/assets/*
+  Cache-Control: public, max-age=604800
+/pages/*/img/*
+  Cache-Control: public, max-age=604800
+
+# le service worker doit toujours être relu (sinon les mises à jour du site tardent)
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) - mode "consentement" : aucun cookie avant "Accepter" dans le bandeau (components/consent/cs-consent.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ611ZNTZR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var gaOk = false; try { var gaC = JSON.parse(localStorage.getItem("portfolio-consent")); gaOk = !!(gaC && gaC.v === 2 && gaC.accepted && Date.now() - gaC.date < 15724800000); } catch (e) {}
+    gtag('consent', 'default', { analytics_storage: gaOk ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    gtag('js', new Date());
+
+    gtag('config', 'G-RZ611ZNTZR', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Politique de confidentialité — Wael DHIFAOUI</title>
+  <meta name="description" content="Politique de confidentialité du portfolio de Wael DHIFAOUI : aucune donnée collectée, aucun cookie publicitaire.">
+  <!-- aperçu quand le lien est partagé (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.dhifaouiwael.com/pages/confidentialite">
+  <meta property="og:site_name" content="Wael DHIFAOUI — Portfolio">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Politique de confidentialité — Wael DHIFAOUI">
+  <meta property="og:description" content="Politique de confidentialité du portfolio de Wael DHIFAOUI : aucune donnée collectée, aucun cookie publicitaire.">
+  <meta property="og:image" content="https://www.dhifaouiwael.com/assets/share-2026.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme")==="light"?"light":"dark";document.documentElement.lang=sessionStorage.getItem("hd-lang")||"fr"}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="shared/site.css">
+  <link rel="stylesheet" href="../components/footer/ft-footer.css">
+  <link rel="stylesheet" href="../components/consent/cs-consent.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://www.dhifaouiwael.com/pages/confidentialite">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Wael">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <!-- la politique s'affiche en fenêtre (pages/shared/privacy.js) : pas de header ni de footer, juste "Fermer" -->
+  <main data-privacy></main>
+
+  <script src="shared/site.js" data-page="confidentialite"></script>
+  <script src="shared/privacy.js"></script>
+  <script src="../components/consent/cs-consent.js"></script>
+</body>
+</html>

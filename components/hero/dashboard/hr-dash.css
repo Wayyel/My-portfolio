@@ -1,0 +1,198 @@
+/* Tableau de bord QualiSight : sur l'écran du portable et dans la fenêtre agrandie.
+   L'écran fait 1600 x 1000 px et il est posé sur la photo avec matrix3d (voir hr-dash.js). */
+.hr-dash{position:absolute;left:0;top:0;width:1240px;height:775px;transform-origin:0 0;cursor:zoom-in;outline:none;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden}
+.hr-dash .qd-filters select,.hr-dash .qd-zone{pointer-events:none}   /* Sur la photo : aperçu, le clic ouvre la fenêtre */
+.hr-dash:focus-visible{box-shadow:0 0 0 6px #0a84ff}
+
+.qd{--bg:#0b0f1d;--panel:#121829;--panel2:#182035;--line:rgba(255,255,255,.08);--ink:#eef1fa;--dim:rgba(238,241,250,.6);--faint:rgba(238,241,250,.38);
+  --acc:#4f8cff;--acc-rgb:79,140,255;--ok:#22c58b;--warn:#f5a524;--ko:#f0475e;
+  box-sizing:border-box;display:flex;flex-direction:column;gap:18px;width:1600px;height:1000px;padding:26px 30px 18px;overflow:hidden;
+  font-family:Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink);text-align:left;
+  background:radial-gradient(80% 60% at 0% 0%,rgba(var(--acc-rgb),.14),transparent 60%),var(--bg)}
+.qd *,.qd *::before,.qd *::after{box-sizing:border-box}
+:root[data-theme="light"] .qd{--bg:#f3f5fb;--panel:#ffffff;--panel2:#f6f8fc;--line:rgba(20,26,46,.08);--ink:#141a2e;--dim:rgba(20,26,46,.6);--faint:rgba(20,26,46,.4);
+  --acc:#2f6bff;--acc-rgb:47,107,255;--ok:#12a46f;--warn:#e08a00;--ko:#e23b54}
+.qd svg{display:block}
+
+/* Barre du haut : marque + filtres */
+.qd-top{display:flex;align-items:center;gap:22px}
+.qd-brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+.qd-brand:has(+ .qd-hint){margin-right:0}
+.qd-top .qd-hint{margin-right:auto}
+.qd-logo{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;color:#fff;background:linear-gradient(140deg,var(--acc),#7c5cff);box-shadow:0 8px 22px rgba(var(--acc-rgb),.35)}
+.qd-logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qd-brand b{display:block;font-size:28px;font-weight:700;letter-spacing:-.01em}
+.qd-brand small{display:block;margin-top:2px;font-size:15px;color:var(--dim)}
+.qd-filters{display:flex;gap:12px}
+.qd-f{display:flex;flex-direction:column;gap:5px}
+.qd-f span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.qd-f select{appearance:none;-webkit-appearance:none;min-width:150px;height:44px;padding:0 38px 0 14px;border:0;border-radius:12px;cursor:pointer;font:600 16px Outfit,system-ui,sans-serif;color:var(--ink);
+  background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238892b0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px;
+  box-shadow:inset 0 0 0 1px var(--line)}
+.qd-f select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.qd-hint,.qd-theme{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:999px;font:600 15px Outfit,system-ui,sans-serif;color:#fff;
+  background:var(--acc);box-shadow:0 8px 22px rgba(var(--acc-rgb),.35);align-self:center}
+.qd-hint svg,.qd-theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qd-theme{cursor:pointer;color:var(--ink);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Indicateurs */
+.qd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.qd-kpi{position:relative;padding:18px 20px 16px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.qd-kpi__top{display:flex;align-items:center;gap:10px}
+.qd-kpi__ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.qd-kpi__ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qd-kpi--0{--c:var(--ok)} .qd-kpi--1{--c:var(--ko)} .qd-kpi--2{--c:var(--acc)} .qd-kpi--3{--c:var(--warn)}
+.qd-kpi p{margin:0;font-size:16px;font-weight:500;color:var(--dim)}
+.qd-kpi b{display:block;margin-top:12px;font-size:44px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.qd-kpi__d{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:14px;font-weight:600}
+.qd-kpi__d svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.qd-kpi__d em{font-style:normal;font-weight:400;color:var(--faint);margin-left:4px}
+.is-good{color:var(--ok)} .is-bad{color:var(--ko)}
+.qd-spark{position:absolute;right:18px;top:62px;width:120px;height:40px;overflow:visible}
+.qd-spark polyline{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9}
+
+/* Grille principale */
+.qd-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr .78fr;grid-template-rows:1fr 1fr;gap:16px}
+.qd-card{display:flex;flex-direction:column;min-height:0;padding:18px 20px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.qd-card h3{margin:0 0 12px;font-size:17px;font-weight:600}
+.qd-card--plan{grid-row:1 / 3}
+.qd-card--bars{grid-column:2 / 4}
+.qd-card--last{grid-column:3 / 4;grid-row:2}
+.qd-card--don{grid-column:2;grid-row:2}
+
+/* Plan de l'usine */
+.qd-plan{flex:1;min-height:0;width:100%}
+.qd-plan__floor{fill:var(--panel2);stroke:var(--line);stroke-width:2}
+.qd-zone rect{stroke-width:2.5;transition:opacity .2s ease}
+.qd-zone.is-ok rect{fill:color-mix(in srgb,var(--ok) 20%,transparent);stroke:color-mix(in srgb,var(--ok) 70%,transparent)}
+.qd-zone.is-warn rect{fill:color-mix(in srgb,var(--warn) 22%,transparent);stroke:color-mix(in srgb,var(--warn) 75%,transparent)}
+.qd-zone.is-ko rect{fill:color-mix(in srgb,var(--ko) 22%,transparent);stroke:color-mix(in srgb,var(--ko) 75%,transparent)}
+.qd-zone.is-ok circle{fill:var(--ok)} .qd-zone.is-warn circle{fill:var(--warn)} .qd-zone.is-ko circle{fill:var(--ko)}
+.qd-zone.is-dim{opacity:.35}
+.qd-zone.is-sel rect{stroke-width:4}
+.qd-zone__n{font:600 15px Outfit,system-ui,sans-serif;fill:var(--ink)}
+.qd-zone__v{font:700 26px Outfit,system-ui,sans-serif;fill:var(--ink)}
+.qd-zone__a{font:500 12.5px Outfit,system-ui,sans-serif;fill:var(--dim)}
+.qd-legend{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 0;font-size:14px;color:var(--dim)}
+.qd-legend span{display:inline-flex;align-items:center;gap:7px}
+.qd-dot{display:inline-block;width:11px;height:11px;border-radius:50%}
+.qd-dot.is-ok{background:var(--ok)} .qd-dot.is-warn{background:var(--warn)} .qd-dot.is-ko{background:var(--ko)}
+
+/* Non-conformités par mois */
+.qd-bars{flex:1;min-height:0;padding-top:24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:end}
+.qd-bar{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
+.qd-bar i{position:relative;display:block;width:100%;margin-top:auto;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 45%,transparent));transition:height .4s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.qd-bar i b{position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:13px;font-weight:600;color:var(--dim)}
+.qd-bar span{font-size:13px;color:var(--faint)}
+.qd-bar.is-on i{background:linear-gradient(180deg,var(--warn),color-mix(in srgb,var(--warn) 45%,transparent))}
+.qd-bar.is-dim i{opacity:.35}
+
+/* Gravité */
+.qd-don{flex:1;min-height:0;display:flex;align-items:center;gap:22px}
+.qd-don svg{flex:none;width:170px;height:170px;transform:rotate(0)}
+.qd-don__bg{fill:none;stroke:var(--panel2);stroke-width:6}
+.qd-don__s{fill:none;stroke-width:6}
+.qd-don__s0{stroke:var(--acc)} .qd-don__s1{stroke:var(--warn)} .qd-don__s2{stroke:var(--ko)}
+.qd-don__t{font:700 9px Outfit,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.qd-don__u{font:600 3.6px Outfit,system-ui,sans-serif;fill:var(--faint);text-anchor:middle;letter-spacing:.2px}
+.qd-don ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:16px;color:var(--dim)}
+.qd-don li{display:flex;align-items:center;gap:9px}
+.qd-don li b{margin-left:auto;padding-left:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.qd-dot0{background:var(--acc)} .qd-dot1{background:var(--warn)} .qd-dot2{background:var(--ko)}
+
+/* Dernières non-conformités */
+.qd-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;overflow:hidden}
+.qd-list li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"ref sev" "zone st";gap:4px 8px;padding:9px 12px;border-radius:12px;background:var(--panel2);font-size:13px;color:var(--dim)}
+.qd-list li > span:nth-child(3),.qd-list li > span:nth-child(4){display:none}
+.qd-ref{grid-area:ref;font-weight:700;color:var(--ink)}
+.qd-list li > span:nth-child(2){grid-area:zone}
+.qd-sev{grid-area:sev;justify-self:end;padding:2px 9px;border-radius:999px;font-weight:600;font-size:12px}
+.qd-sev0{color:var(--acc);background:rgba(var(--acc-rgb),.14)} .qd-sev1{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)} .qd-sev2{color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,transparent)}
+.qd-st{grid-area:st;justify-self:end;font-size:12px}
+.qd-st0{color:var(--ko)} .qd-st1{color:var(--warn)} .qd-st2{color:var(--ok)}
+.qd-demo{margin:0;text-align:right;font-size:12px;color:var(--faint)}
+
+/* Fenêtre agrandie : tout est cliquable */
+.dash-modal .qd-zone{cursor:pointer}
+.dash-modal .qd-zone:hover rect{stroke-width:4}
+.dash-modal .qd-bar{cursor:pointer}
+.dash-modal .qd-bar:hover i{filter:brightness(1.15)}
+
+/* La lampe et la tasse passent devant l'écran (découpes de la photo) */
+.hr-occluders{position:absolute;left:81.34375%;top:18.813%;width:9.0625%;height:62.934%;pointer-events:none}
+.hr-occluders img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s ease}
+.hr-occluders .is-day{opacity:0}
+:root[data-theme="light"] .hr-occluders .is-day{opacity:1}
+:root[data-theme="light"] .hr-occluders .is-night{opacity:0}
+
+/* Fenêtre */
+html.dash-open,html.dash-open body{overflow:hidden}
+.dash-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.66);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:dashFade .2s ease both}
+.dash-modal.is-out{animation:dashFade .2s ease reverse both}
+.dash-modal__panel{display:grid;place-items:center}   /* Pas d'overflow : l'ombre de la fenêtre n'est jamais coupée en carré */
+.dash-modal__box{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);animation:dashIn .3s cubic-bezier(.2,.8,.2,1) both}
+.dash-modal__screen{position:absolute;left:0;top:0;transform-origin:0 0}
+.dash-modal__close{position:fixed;top:16px;right:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(40,40,48,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.dash-modal__close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dash-modal__close:focus-visible{outline:2px solid #0a84ff;outline-offset:3px}
+:root[data-theme="light"] .dash-modal{background:rgba(233,237,246,.66)}
+:root[data-theme="light"] .dash-modal__close{color:#141a2e;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(20,26,46,.12)}
+@keyframes dashFade{from{opacity:0}}
+@keyframes dashIn{from{opacity:0;transform:scale(.96)}}
+
+/* Téléphone : tableau en une colonne (largeur virtuelle 640 px), qui défile dans la fenêtre */
+.qd.is-tall{width:640px;height:auto;padding:20px 18px;gap:14px}
+.qd.is-tall .qd-top{flex-wrap:wrap;gap:14px}
+.qd.is-tall .qd-brand{width:100%}
+.qd.is-tall .qd-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.qd.is-tall .qd-f select{min-width:0;width:100%}
+.qd.is-tall .qd-theme{position:absolute;top:22px;right:18px}
+.qd.is-tall .qd-kpis{grid-template-columns:1fr 1fr}
+.qd.is-tall .qd-kpi b{font-size:34px}
+.qd.is-tall .qd-kpi__d em{display:none}
+.qd.is-tall .qd-spark{display:none}
+.qd.is-tall .qd-grid{display:flex;flex-direction:column}
+.qd.is-tall .qd-plan{height:340px;flex:none}
+.qd.is-tall .qd-bars{height:220px;flex:none}
+@media (max-width:760px){ .dash-modal{padding:12px} .dash-modal__close{top:12px;right:12px} }
+@media (prefers-reduced-motion:reduce){ .dash-modal,.dash-modal__box{animation:none} .qd-bar i{transition:none} }
+@media (prefers-reduced-transparency:reduce){ .dash-modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.86)} }
+
+/* Téléphone : tableau affiché en paysage (tourné si le téléphone est tenu droit) */
+.dash-modal.is-rotated{padding:8px}
+
+@media (max-width:900px) and (pointer:coarse){ .dash-modal{padding:8px} .dash-modal__close{width:40px;height:40px;top:10px;right:10px} }
+
+/* Aperçu sur la photo : en-tête compact (sans les petites étiquettes des filtres) -> plus de bande vide en haut à gauche */
+.hr-dash.qd{padding-top:20px}
+.hr-dash .qd-f span{display:none}
+.hr-dash .qd-top{align-items:center}
+.hr-dash .qd-brand b{font-size:30px}
+
+/* Aperçu sur la photo (1240 × 775) : mise en page allégée et plus lisible */
+.hr-dash.qd{width:1240px;height:775px;padding:18px 22px 14px;gap:14px}
+.hr-dash .qd-filters{gap:8px}
+.hr-dash .qd-f select{min-width:112px;height:40px;font-size:15px}
+.hr-dash .qd-hint{height:40px;font-size:14px}
+.hr-dash .qd-kpis{gap:12px}
+.hr-dash .qd-kpi{padding:14px 16px 12px}
+.hr-dash .qd-kpi b{font-size:38px;margin-top:8px}
+.hr-dash .qd-kpi__d em,.hr-dash .qd-spark{display:none}
+.hr-dash .qd-grid{gap:12px}
+.hr-dash .qd-card{padding:14px 16px}
+.hr-dash .qd-card h3{font-size:16px;margin-bottom:8px}
+.hr-dash .qd-legend,.hr-dash .qd-demo{display:none}
+.hr-dash .qd-zone__a{display:none}
+.hr-dash .qd-zone__n{font-size:18px}
+.hr-dash .qd-zone__v{font-size:30px}
+.hr-dash .qd-bar span{font-size:12px}
+.hr-dash .qd-don svg{width:140px;height:140px}
+.hr-dash .qd-don ul{font-size:15px;gap:8px}
+.hr-dash .qd-list li:nth-child(n+4){display:none}
+/* La tasse passe devant le coin bas-droit de l'écran : on découpe le tableau en suivant le bord de la tasse */
+.hr-dash{clip-path:polygon(0 0,100% 0,100% 718px,1206px 722px,1186px 727px,1178px 734px,1178px 100%,0 100%)}
+/* Bouton Nuit / Jour aligné sur les listes de filtres (et non sur leurs étiquettes) */
+.qd:not(.is-tall) .qd-top .qd-theme{align-self:flex-end}

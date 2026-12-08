@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) - mode "consentement" : aucun cookie avant "Accepter" dans le bandeau (components/consent/cs-consent.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ611ZNTZR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var gaOk = false; try { var gaC = JSON.parse(localStorage.getItem("portfolio-consent")); gaOk = !!(gaC && gaC.v === 2 && gaC.accepted && Date.now() - gaC.date < 15724800000); } catch (e) {}
+    gtag('consent', 'default', { analytics_storage: gaOk ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    gtag('js', new Date());
+
+    gtag('config', 'G-RZ611ZNTZR', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable — Wael DHIFAOUI</title>
+  <meta name="robots" content="noindex">
+  <!-- Page 404 autonome (styles intégrés) : l'hébergeur l'affiche pour toute adresse inconnue, quel que soit le dossier.
+ Les liens commencent par "/" : ils mènent à la racine du site. -->
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme")==="light"?"light":"dark"}catch(e){}</script>
+  <style>
+    :root{--bg:#000;--card:rgba(255,255,255,.04);--ink:#f4f4f8;--dim:rgba(244,244,248,.62);--line:rgba(120,140,255,.75);--accent:#0a84ff;color-scheme:dark}
+    :root[data-theme="light"]{--bg:#e9edf6;--card:#fff;--ink:#141a2e;--dim:rgba(20,26,46,.6);--line:rgba(43,140,255,.45);color-scheme:light}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font-family:Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+    main{width:min(100%,560px);padding:40px 28px;text-align:center;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 0 40px rgba(70,90,255,.25)}
+    .code{margin:0;font-size:clamp(4.5rem,18vw,7rem);font-weight:800;line-height:1;letter-spacing:-.04em;
+      background:linear-gradient(180deg,#5fb2ff,#0a6cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .eq{margin:6px 0 0;font:600 1.2rem/1.3 "Segoe Print","Comic Sans MS",cursive;color:var(--accent)}
+    h1{margin:18px 0 0;font-size:1.6rem;font-weight:700}
+    p{margin:10px 0 0;line-height:1.6;color:var(--dim)}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+    a{display:inline-flex;padding:11px 20px;border-radius:999px;font-weight:600;text-decoration:none;color:#fff;background:var(--accent)}
+    a+a{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Wael">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <main>
+    <p class="code">404</p>
+    <p class="eq">page = ∅</p>
+    <h1 data-t="h">Page introuvable</h1>
+    <p data-t="p">Même les meilleurs analystes perdent parfois une ligne. Cette page n’existe pas (ou plus).</p>
+    <nav><a href="/" data-t="home">Retour à l’accueil</a><a href="/pages/cv-interactif.html" data-t="cv">Voir le CV</a></nav>
+  </main>
+  <script>
+    (function () {
+      var T = {
+        en: { h: "Page not found", p: "Even the best analysts lose a row sometimes. This page doesn’t exist (anymore).", home: "Back to home", cv: "See the CV" },
+        de: { h: "Seite nicht gefunden", p: "Auch die besten Analysten verlieren mal eine Zeile. Diese Seite gibt es nicht (mehr).", home: "Zur Startseite", cv: "Lebenslauf ansehen" },
+        it: { h: "Pagina non trovata", p: "Anche i migliori analisti perdono a volte una riga. Questa pagina non esiste (più).", home: "Torna alla home", cv: "Vedi il CV" },
+        es: { h: "Página no encontrada", p: "Hasta los mejores analistas pierden una fila a veces. Esta página no existe (o ya no).", home: "Volver al inicio", cv: "Ver el CV" }
+      }, l = "fr";
+      try { l = sessionStorage.getItem("hd-lang") === "en" ? "en" : "fr"; } catch (e) {}
+      if (!T[l]) return;
+      document.documentElement.lang = l;
+      document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[l][el.dataset.t]; });
+      document.title = T[l].h + " — Wael DHIFAOUI";
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Base commune à toutes les pages (fond, cadre, thème jour / nuit). */
+/* Pas de fondu automatique entre les pages : il provoquait des images intermédiaires bancales au retour sur l'accueil */
+:root{--bg:#000;--ink:#f4f4f8;--dim:rgba(244,244,248,.6);--line:rgba(120,140,255,.75);--glow:rgba(70,90,255,.38);
+  --frame-bg:linear-gradient(180deg,#00031c 0,#000 30%,#000 70%,#00041e 100%);--accent:#0a84ff;color-scheme:dark}
+:root[data-theme="light"]{--bg:#e9edf6;--ink:#141a2e;--dim:rgba(20,26,46,.55);--line:rgba(43,140,255,.45);--glow:rgba(43,140,255,.16);
+  --frame-bg:linear-gradient(180deg,#fff 0,#f7f9fd 60%,#eef2fa 100%);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;display:grid;grid-template-columns:minmax(0,1fr);place-items:start center;padding:16px}
+.pg{width:min(100%,960px);min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);display:flex;flex-direction:column;border-radius:24px;
+  background:var(--frame-bg);box-shadow:inset 0 0 0 1.5px var(--line),0 0 24px var(--glow);padding:20px 28px}
+.pg__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:5}
+.pg__back{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;
+  color:var(--ink);text-decoration:none;font-size:15px;background:color-mix(in srgb,var(--ink) 6%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);transition:background-color .2s ease,transform .1s ease-out}
+.pg__back:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.pg__back:active{transform:scale(.97)}
+.pg__back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pg__back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pg__title{margin:28px 0 0;font-size:clamp(2rem,5vw,3rem);font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.pg__main{flex:1}   /* Contenu à venir */
+
+/* Politique de confidentialité : styles dans pages/shared/privacy.js (fenêtre) */
+
+
+/* Pages "un seul écran" (Compétences, Envoyer une note, Bonus) : aucune barre de défilement */
+.pg--fit{height:calc(100vh - 32px);height:calc(100dvh - 32px);min-height:0;overflow:hidden}
+.pg--fit .pg__title{margin-top:10px;font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.pg--fit .pg__main{flex:1;min-height:0;display:flex;flex-direction:column}
+.pg--fit .pg-foot{margin-top:12px;padding-top:12px}
+@media (max-height:760px){ .pg--fit{padding-top:14px;padding-bottom:12px} .pg--fit .pg__title{margin-top:4px;font-size:1.7rem} }
+@media (max-width:600px){
+  body:has(.pg--fit){padding:8px}
+  .pg--fit{height:calc(100dvh - 16px);padding:12px 14px;border-radius:20px}
+  .pg--fit .pg__title{margin-top:6px;font-size:1.5rem}
+  .pg--fit .pg-foot{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;padding-top:8px;font-size:11.5px}
+  .pg--fit .pg-foot__meta{gap:4px 10px}
+  .pg--fit .pg-foot__ico{width:26px;height:26px;border-radius:8px}
+  .pg--fit .pg-foot__ico svg{width:16px;height:16px}
+  .pg--fit .pg-foot__social{gap:5px}
+}
+
+/* Pages en préparation (shared/soon.js) : un écran d'attente au lieu d'une page vide */
+.sn{align-items:center;justify-content:center}
+.sn-card{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:520px;padding:30px 28px;text-align:center;border-radius:24px;
+  background:color-mix(in srgb,var(--ink) 3%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.sn-img{width:96px;height:96px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}
+@media (prefers-reduced-motion:no-preference){ .sn-img{animation:snFloat 4.5s ease-in-out infinite} }
+@keyframes snFloat{50%{transform:translateY(-8px) rotate(4deg)}}
+.sn-badge{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
+.sn-card h2{margin:4px 0 0;font-size:clamp(1.5rem,3.4vw,2rem);font-weight:700;letter-spacing:-.02em}
+.sn-card p{margin:0;font-size:15.5px;line-height:1.6;color:var(--dim)}
+.sn-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.sn-btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;color:#fff;background:var(--accent);
+  box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .12s ease-out,filter .2s ease}
+.sn-btn:hover{filter:brightness(1.08)}
+.sn-btn:active{transform:scale(.97)}
+.sn-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sn-btn--ghost{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+@media (max-width:600px){ .sn-card{padding:22px 18px;gap:10px} .sn-img{width:76px;height:76px} .sn-card p{font-size:14.5px} }
+
+/* Téléphone : titres de page et footer centrés */
+@media (max-width:760px){
+  .pg__title{text-align:center}
+  .pg-foot,.pg--fit .pg-foot{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .pg-foot__meta,.pg--fit .pg-foot__meta{justify-content:center}
+  .pg-foot__links{justify-content:center}
+  .pg-foot__social{justify-content:center}
+}
+
+/* Téléphone - plein écran sur toutes les pages : plus de cadre arrondi ni de marge autour */
+@media (max-width:760px){
+  body,body:has(.pg--fit){padding:0;background:var(--frame-bg)}
+  .pg,.pg--fit{width:100%;border-radius:0;box-shadow:none;min-height:100vh;min-height:100dvh;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .pg--fit{height:100vh;height:100dvh}
+}
+
+/* Clavier ouvert (classe kb-open posée par shared/site.js) : la page garde sa hauteur et peut défiler */
+html.kb-open,html.kb-open body{overflow:auto!important;height:auto}
+html.kb-open .pg--fit{height:var(--kb-h,100dvh)!important;min-height:var(--kb-h,100dvh)}
+/* IPhone : un champ en moins de 16 px déclenche un zoom automatique de toute la page -> 16 px minimum sur tactile */
+@media (hover:none),(pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}
+}
+
+/* Titres des pages plus discrets */
+.pg__title{font-size:clamp(1.6rem,3.6vw,2.2rem)}
+.pg--fit .pg__title{font-size:clamp(1.35rem,2.6vw,1.8rem)}
+@media (max-height:760px){ .pg--fit .pg__title{font-size:1.4rem} }
+@media (max-width:760px){ .pg--fit .pg__title{font-size:1.3rem} }
