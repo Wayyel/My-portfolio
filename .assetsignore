@@ -7,3 +7,5 @@ README.md
 docs
 node_modules
 .wrangler
+worker
+.dev.vars

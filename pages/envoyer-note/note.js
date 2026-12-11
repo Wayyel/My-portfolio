@@ -1,35 +1,25 @@
-// Formulaire de note : envoi par mail via Web3Forms.
-// Si Web3Forms ne répond pas, on essaie FormSubmit.
-// En dernier recours, on propose d'écrire depuis sa messagerie.
+// Formulaire de note : la note part vers /api/note (worker/index.js), qui m'envoie le mail.
+// Aucune clé dans ce fichier : la clé secrète anti-robot est gardée dans Cloudflare.
+// Si l'envoi échoue, on propose d'écrire depuis sa messagerie.
 (function () {
   "use strict";
-  const TO = "dhifaouiwael@gmail.com";
-  const ENDPOINT = "https://formsubmit.co/ajax/" + TO;   // secours si Web3Forms échoue
-  // Clé Web3Forms. Elle peut être publique : elle ne sert qu'à m'envoyer les notes.
-  const WEB3FORMS_KEY = "2e1da582-d2c6-41b1-aeba-c20fd8e04716";
+  const TO = "dhifaouiwael@gmail.com";   // seulement pour le lien "Envoyer par ma messagerie"
   const API = "/api/note";
-  // fetch avec un timeout, pour ne pas rester bloqué si un service ne répond pas
+  // Clé publique Turnstile (anti-robot de Cloudflare). Elle est faite pour être visible.
+  const TURNSTILE_SITEKEY = "0x4AAAAAAGqkdEvD8qi62_s9";
+  // fetch avec un timeout, pour ne pas rester bloqué si le serveur ne répond pas
   const timed = (url, opts, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t)); };
-  // Pas de serveur /api/note sur Cloudflare Pages, donc on passe direct par Web3Forms.
-  // Si un jour je passe sur un Worker, mettre USE_API à true.
-  const USE_API = false;
-  let apiHere = USE_API ? null : false;
-  if (USE_API && location.protocol.startsWith("http")) {
-    timed(API, { method: "GET" }, 3000)
-      .then((r) => { apiHere = (r.headers.get("content-type") || "").includes("application/json"); })
-      .catch(() => { apiHere = false; });
-  }
   const MAX = 2000;
   const root = document.querySelector("[data-note]");
   if (!root) return;
   const lang = () => (window.PG && window.PG.lang()) || "fr";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const T = {
-    fr: { perks: ["Réponse en général sous 48 h", "Vos infos servent uniquement à vous répondre"], activate: "Le formulaire vient d’être créé : il doit d’abord être activé. Le propriétaire du site a reçu un e-mail « Activate Form » (pensez aussi aux spams). Une fois activé, réessayez.", wait: "Une note vient déjà de partir : réessayez dans 30 secondes.", hi: "Écrivez-moi", lead: "Une opportunité, une question ou juste un petit mot ? Je lis chaque note avec attention.", kind: "C’est à propos de…", kinds: ["Une opportunité pro", "Une question", "Juste un petit mot"],
+    fr: { perks: ["Réponse en général sous 48 h", "Vos infos servent uniquement à vous répondre"], robot: "La vérification anti-robot n’est pas encore validée : attendez une seconde puis réessayez.", wait: "Trop de notes envoyées d’un coup : réessayez dans une minute.", hi: "Écrivez-moi", lead: "Une opportunité, une question ou juste un petit mot ? Je lis chaque note avec attention.", kind: "C’est à propos de…", kinds: ["Une opportunité pro", "Une question", "Juste un petit mot"],
           name: "Votre nom", email: "Votre e-mail", emailHint: "Pour pouvoir vous répondre", msg: "Votre message", msgPh: "Bonjour Wael, …", consent: "J’accepte que ces informations soient utilisées uniquement pour me répondre.", policy: "Politique de confidentialité",
           send: "Envoyer la note", sending: "Envoi…", okT: "Note envoyée !", ok: "Merci {name}, votre message est bien parti. Je vous réponds dès que possible.", again: "Écrire une autre note",
           err: "L’envoi n’a pas fonctionné.", mail: "Envoyer par ma messagerie", req: "Ce champ est requis.", badEmail: "Adresse e-mail invalide.", short: "Votre message est un peu court (10 caractères minimum).", tick: "Merci de cocher la case.", subject: "Nouvelle note depuis le portfolio" },
-    en: { perks: ["Usually answered within 48 h", "Your details are only used to reply"], activate: "This form was just created and must be activated first. The site owner has received an “Activate Form” e-mail (check spam too). Once activated, try again.", wait: "A note was just sent: please try again in 30 seconds.", hi: "Write to me", lead: "An opportunity, a question or just a quick hello? I read every note carefully.", kind: "It’s about…", kinds: ["A job opportunity", "A question", "Just a quick word"],
+    en: { perks: ["Usually answered within 48 h", "Your details are only used to reply"], robot: "The anti-robot check isn’t complete yet: wait a second and try again.", wait: "Too many notes in a row: please try again in a minute.", hi: "Write to me", lead: "An opportunity, a question or just a quick hello? I read every note carefully.", kind: "It’s about…", kinds: ["A job opportunity", "A question", "Just a quick word"],
           name: "Your name", email: "Your email", emailHint: "So I can reply to you", msg: "Your message", msgPh: "Hi Wael, …", consent: "I agree that this information is used only to reply to me.", policy: "Privacy policy",
           send: "Send the note", sending: "Sending…", okT: "Note sent!", ok: "Thank you {name}, your message is on its way. I’ll get back to you as soon as possible.", again: "Write another note",
           err: "Sending did not work.", mail: "Send with my email app", req: "This field is required.", badEmail: "Invalid email address.", short: "Your message is a little short (10 characters minimum).", tick: "Please tick the box.", subject: "New note from the portfolio" }
@@ -56,6 +46,7 @@
         </div>
         <label class="nt-field nt-field--msg"><span>${esc(t.msg)} <small class="nt-count" aria-live="polite">${state.msg.length} / ${MAX}</small></span><textarea name="msg" maxlength="${MAX}" required placeholder="${esc(t.msgPh)}">${esc(state.msg)}</textarea><em class="nt-err" data-for="msg"></em></label>
         <label class="nt-hp" aria-hidden="true">Ne pas remplir<input name="nt_trap_x" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-bwignore></label>
+        <div class="nt-ts" data-ts></div>
         <div class="nt-foot">
           <label class="nt-check"><input type="checkbox" name="consent"${state.consent ? " checked" : ""}><span>${esc(t.consent)} <a href="confidentialite.html">${esc(t.policy)}</a></span><em class="nt-err" data-for="consent"></em></label>
           <button type="submit" class="nt-btn"><span>${esc(t.send)}</span>${PLANE}</button>
@@ -91,44 +82,55 @@
     const f = ev.target.closest("form"), t = T[lang()] || T.fr, st = f.querySelector(".nt-status"), btn = f.querySelector(".nt-btn");
     const e = errors(f, t);
     if (Object.keys(e).length) { const first = f.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
-    // Champ piège pour les robots. On ne bloque pas l'envoi : un gestionnaire de mots de passe
-    // peut le remplir par erreur. On ajoute juste [robot ?] dans l'objet du mail.
-    const suspect = !!f.nt_trap_x.value || Date.now() - opened < 1500;
+    // Le champ piège (nt_trap_x) est envoyé au serveur : s'il est rempli, le mail arrive avec [robot ?] dans l'objet.
     btn.disabled = true; btn.classList.add("is-sending"); btn.querySelector("span").textContent = t.sending; st.textContent = "";
     try {
-      // 1) serveur du site (worker/index.js -> Resend) ; 2) Web3Forms si une clé est renseignée ; 3) FormSubmit
-      let done = false;
-      if (location.protocol.startsWith("http") && apiHere !== false) {   // version statique : étape sautée, aucune attente
-        const r = await timed(API, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: state.name.trim(), email: state.email.trim(), msg: state.msg.trim(), kind: state.kind, lang: lang(), website: f.nt_trap_x.value, elapsed: Date.now() - opened }) }, 6000).catch(() => null);
-        if (r && r.ok) done = true;
-        else if (r && r.status === 429) { const er = new Error("rate"); er.wait = true; throw er; }
-        else if (r && r.status === 400) throw new Error("invalid");
-      }
-      if (!done && WEB3FORMS_KEY) {   // 2) Web3Forms
-        const r = await timed("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `${suspect ? "[robot ?] " : ""}Portfolio · ${T.fr.kinds[state.kind]} · ${state.name.trim()}`, from_name: "Portfolio Wael",
-            name: state.name.trim(), email: state.email.trim(), replyto: state.email.trim(), sujet: T.fr.kinds[state.kind], message: state.msg.trim(), langue: lang(), botcheck: "" }) }, 9000).catch(() => null);
-        const j = r ? await r.json().catch(() => ({})) : {};
-        if (r && r.ok && j.success) done = true; else console.warn("Web3Forms :", r && r.status, j);
-      }
-      if (!done) {   // 3) FormSubmit (dernier secours)
-        const r = await timed(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ _subject: `${suspect ? "[robot ?] " : ""}${t.subject} · ${t.kinds[state.kind]}`, _template: "table", _captcha: "false", _replyto: state.email.trim(),
-            Sujet: T.fr.kinds[state.kind], Nom: state.name.trim(), Email: state.email.trim(), Message: state.msg.trim(), Langue: lang() }) }, 12000);
+      const token = window.turnstile && tsId != null ? window.turnstile.getResponse(tsId) : "";
+      if (!token) { const er = new Error("robot"); er.robot = true; throw er; }
+      const r = await timed(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: state.name.trim(), email: state.email.trim(), msg: state.msg.trim(), kind: state.kind, lang: lang(),
+          website: f.nt_trap_x.value, elapsed: Date.now() - opened, token }) }, 12000);
+      if (!r.ok) {
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) !== "true") {
-          console.warn("FormSubmit :", r.status, j);   // raison exacte, visible dans la console du navigateur
-          const er = new Error(j.message || r.status); er.activate = /activat/i.test(j.message || ""); throw er;
-        }
+        const er = new Error(j.error || r.status); er.wait = r.status === 429; er.robot = j.error === "captcha"; throw er;
       }
       btn.classList.add("is-flying");
       setTimeout(() => { view = "ok"; render(); }, 320);
     } catch (err) {
       btn.disabled = false; btn.classList.remove("is-sending"); btn.querySelector("span").textContent = t.send;
-      st.innerHTML = err.wait ? esc(t.wait) : err.activate ? `${esc(t.activate)} <a href="${esc(mailto(t))}">${esc(t.mail)}</a>` : `${esc(t.err)} <a href="${esc(mailto(t))}">${esc(t.mail)}</a>`;
+      st.innerHTML = err.wait ? esc(t.wait) : err.robot ? esc(t.robot) : `${esc(t.err)} <a href="${esc(mailto(t))}">${esc(t.mail)}</a>`;
+      if (window.turnstile && tsId != null) window.turnstile.reset(tsId);   // un jeton ne sert qu'une fois
     }
   });
-  document.addEventListener("pg:lang", render);
-  render();
+
+  // Turnstile : le script de Cloudflare est chargé une fois, puis le widget est recréé
+  // à chaque fois que le formulaire est redessiné (changement de langue par exemple).
+  let tsId = null, tsLoading = false;
+  function mountTurnstile() {
+    const box = root.querySelector("[data-ts]");
+    if (!box) { tsId = null; return; }
+    if (!window.turnstile) {
+      if (!tsLoading) {
+        tsLoading = true;
+        const sc = document.createElement("script");
+        sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        sc.async = true;
+        sc.onload = mountTurnstile;
+        document.head.appendChild(sc);
+      }
+      return;
+    }
+    if (tsId != null) { try { window.turnstile.remove(tsId); } catch (e) {} }
+    tsId = window.turnstile.render(box, {
+      sitekey: TURNSTILE_SITEKEY,
+      theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+      language: lang(),
+      size: "flexible"
+    });
+  }
+  function show() { render(); mountTurnstile(); }
+  root.addEventListener("click", (ev) => { if (ev.target.closest("[data-again]")) setTimeout(mountTurnstile); });
+  document.addEventListener("pg:lang", show);
+  document.addEventListener("theme:change", mountTurnstile);
+  show();
 })();

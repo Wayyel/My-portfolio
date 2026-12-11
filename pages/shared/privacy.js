@@ -3,7 +3,7 @@
 // A mettre à jour si le site commence à collecter d'autres données.
 (function () {
   "use strict";
-  const UPDATED = "2026-10-22";   // date de la dernière mise à jour du texte
+  const UPDATED = "2026-12-11";   // date de la dernière mise à jour du texte
   const MAIL = "dhifaouiwael@gmail.com";
   const CNIL = '<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">CNIL</a>';
   const M = `<a href="mailto:${MAIL}">${MAIL}</a>`;
@@ -17,7 +17,7 @@
         ["Données collectées", "<p>En simple visite, <strong>aucune donnée personnelle</strong> n’est collectée. Seules exceptions : le formulaire « Envoyer une note » si vous l’utilisez, et la mesure d’audience si vous l’acceptez.</p>"],
         ["Cookies et préférences", "<p>Votre thème, votre langue et votre choix sur les cookies restent <strong>sur votre appareil</strong> (jamais transmis ; choix gardé 6 mois). Aucun cookie publicitaire.</p>"],
         ["Mesure d’audience", "<p><strong>Google Analytics</strong> m’indique quelles pages sont lues. Ses cookies (_ga, 13 mois) ne sont déposés <strong>qu’après votre accord</strong> ; sinon, Google ne reçoit que des signaux anonymes sans cookie. IP anonymisée, aucune publicité ; données gardées 14 mois.</p>"],
-        ["Contact", "<p>Une note transmet votre nom, votre e-mail et votre message à ma boîte mail ; rien n’est stocké sur le site, et tout est effacé au plus tard 3 ans après notre dernier échange.</p>"],
+        ["Contact", "<p>Une note transmet votre nom, votre e-mail et votre message à ma boîte mail ; rien n’est stocké sur le site, et tout est effacé au plus tard 3 ans après notre dernier échange. Pour bloquer les robots, le formulaire utilise Cloudflare Turnstile, une vérification anti-robot sans cookie publicitaire.</p>"],
         ["Vos droits", `<p>Accès, rectification, effacement, opposition : écrivez-moi, réponse sous un mois. Réclamation possible auprès de la ${CNIL}.</p>__MANAGE__`]
       ]
     },
@@ -29,7 +29,7 @@
         ["Data collected", "<p>When you simply browse, <strong>no personal data</strong> is collected. The only exceptions: the “Send a note” form if you use it, and audience measurement if you accept it.</p>"],
         ["Cookies and preferences", "<p>Your theme, language and cookie choice stay <strong>on your device</strong> (never transmitted; choice kept 6 months). No advertising cookies.</p>"],
         ["Audience measurement", "<p><strong>Google Analytics</strong> tells me which pages are read. Its cookies (_ga, 13 months) are only set <strong>after your consent</strong>; otherwise Google only receives anonymous cookieless signals. IP anonymised, no advertising; data kept 14 months.</p>"],
-        ["Contact", "<p>A note sends your name, email and message to my inbox; nothing is stored on the site, and everything is deleted at the latest 3 years after our last exchange.</p>"],
+        ["Contact", "<p>A note sends your name, email and message to my inbox; nothing is stored on the site, and everything is deleted at the latest 3 years after our last exchange. To block robots, the form uses Cloudflare Turnstile, an anti-robot check with no advertising cookies.</p>"],
         ["Your rights", `<p>Access, rectification, erasure, objection: write to me, reply within a month. You may also complain to the ${CNIL}.</p>__MANAGE__`]
       ]
     }
