@@ -1,7 +1,7 @@
 // Service worker : le site reste lisible sans connexion.
 // On sert toujours la version en ligne, le cache ne sert que hors ligne.
 // Après une grosse mise à jour, changer version.
-const VERSION = "v17";
+const VERSION = "v18";
 const CACHE = "portfolio-" + VERSION;
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {

@@ -13,7 +13,6 @@ window.CV = {
     contacts: [
       { icon: "pin",      label: { fr: "Lyon, France", en: "Lyon, France" } },
       { icon: "mail",     label: "dhifaouiwael@gmail.com", href: "mailto:dhifaouiwael@gmail.com" },
-      { icon: "phone",    label: "+33 7 83 47 91 03", href: "tel:+33783479103" },
       { icon: "linkedin", label: "dhifaouiwael", href: "https://www.linkedin.com/in/dhifaouiwael/" },
       { icon: "github",   label: "Wayyel", href: "https://github.com/Wayyel" },
       { icon: "car",      label: { fr: "Permis B", en: "Driving licence B" } }

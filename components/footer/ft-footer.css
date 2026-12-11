@@ -53,11 +53,7 @@
 /* Couleurs de marque : bord teinté + lueur */
 .ft-ico--linkedin{--b:rgba(10,102,194,.85);--g:10,102,194}
 .ft-ico--github{--b:rgba(255,255,255,.3);--g:255,255,255}
-.ft-ico--instagram{--b:rgba(214,41,118,.7);--g:214,41,118}
-.ft-ico--youtube{--b:rgba(255,0,0,.75);--g:255,40,40}
-.ft-ico--facebook{--b:rgba(24,119,242,.8);--g:24,119,242}
 .ft-ico--whatsapp{--b:rgba(37,211,102,.7);--g:37,211,102}
-.ft-ico--x{--b:rgba(255,255,255,.3);--g:255,255,255}
 .ft-ico--email{--b:rgba(255,140,0,.8);--g:255,170,0}
 
 /* Petits écrans : crédit au-dessus, icônes centrées dessous */
@@ -90,8 +86,8 @@
 /* Tuiles blanches, bord teinté de la marque */
 :root[data-theme="light"] .ft-ico{background:linear-gradient(180deg,#fff,#f3f5fa);box-shadow:inset 0 0 0 1px var(--b),0 2px 6px rgba(27,31,46,.08)}
 :root[data-theme="light"] .ft-ico:hover{box-shadow:inset 0 0 0 1px var(--b),0 8px 18px rgba(var(--g),.25)}
-:root[data-theme="light"] .ft-ico--github,:root[data-theme="light"] .ft-ico--x{--b:rgba(27,31,46,.25);--g:27,31,46}
-:root[data-theme="light"] .ft-ico--github path,:root[data-theme="light"] .ft-ico--x path{fill:#1b1f2e}
+:root[data-theme="light"] .ft-ico--github{--b:rgba(27,31,46,.25);--g:27,31,46}
+:root[data-theme="light"] .ft-ico--github path{fill:#1b1f2e}
 :root[data-theme="light"] .ft-ico--email rect,:root[data-theme="light"] .ft-ico--email path{stroke:#e0a100}
 
 /* Téléphone compact : icônes sur une rangée, crédit et lien sur une seule petite ligne */
