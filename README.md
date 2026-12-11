@@ -15,7 +15,7 @@
 <br>
 
 <a href="https://www.dhifaouiwael.com">
-  <img src="docs/screenshots/en-home.jpg" alt="Home page of my portfolio" width="900">
+  <img src="docs/screenshots/home-en.jpg" alt="Home page of my portfolio" width="900">
 </a>
 
 <br><br>
@@ -108,13 +108,13 @@ I wanted a portfolio that looks like me, so I built this one from scratch, page 
 On the home page, the laptop isn't just a picture: it runs **QualiSight**, a quality & compliance dashboard I designed to show the kind of work I love doing. The filters work, the charts react, and it follows the night / day theme.
 
 <p align="center">
-  <img src="docs/screenshots/en-dashboard.jpg" alt="QualiSight dashboard" width="850">
+  <img src="docs/screenshots/dashboard-en.jpg" alt="QualiSight dashboard" width="850">
 </p>
 
 <details>
 <summary><b>☀️ See it in day mode</b></summary>
 <br>
-<p align="center"><img src="docs/screenshots/en-dashboard-day.jpg" alt="QualiSight dashboard, day mode" width="850"></p>
+<p align="center"><img src="docs/screenshots/dashboard-day-en.jpg" alt="QualiSight dashboard, day mode" width="850"></p>
 </details>
 
 <sub>The data is fictitious, for the demo.</sub>
@@ -129,16 +129,16 @@ I like working late, so the site opens at night 🌙. On the home page, **click 
     <th align="center">☀️ Day</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/en-home.jpg" alt="Home page, night mode"></td>
-    <td><img src="docs/screenshots/en-home-day.jpg" alt="Home page, day mode"></td>
+    <td><img src="docs/screenshots/home-en.jpg" alt="Home page, night mode"></td>
+    <td><img src="docs/screenshots/home-day-en.jpg" alt="Home page, day mode"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/en-skills.jpg" alt="Skills, night mode"></td>
-    <td><img src="docs/screenshots/en-skills-day.jpg" alt="Skills, day mode"></td>
+    <td><img src="docs/screenshots/skills-en.jpg" alt="Skills, night mode"></td>
+    <td><img src="docs/screenshots/skills-day-en.jpg" alt="Skills, day mode"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/en-storybook.jpg" alt="My story, night mode"></td>
-    <td><img src="docs/screenshots/en-storybook-day.jpg" alt="My story, day mode"></td>
+    <td><img src="docs/screenshots/storybook-en.jpg" alt="My story, night mode"></td>
+    <td><img src="docs/screenshots/storybook-day-en.jpg" alt="My story, day mode"></td>
   </tr>
 </table>
 
@@ -146,7 +146,7 @@ I like working late, so the site opens at night 🌙. On the home page, **click 
 
 <table>
   <tr>
-    <td width="55%"><img src="docs/screenshots/en-bonus.jpg" alt="Bonus page"></td>
+    <td width="55%"><img src="docs/screenshots/bonus-en.jpg" alt="Bonus page"></td>
     <td>
 
 🧩 [Sequence genius](https://www.dhifaouiwael.com/pages/suites-logiques): find the next number<br>
@@ -169,23 +169,23 @@ I like working late, so the site opens at night 🌙. On the home page, **click 
 <details>
 <summary><b>📄 Interactive CV</b></summary>
 <br>
-<p align="center"><img src="docs/screenshots/en-cv.jpg" alt="Interactive CV, night mode" width="800"></p>
-<p align="center"><img src="docs/screenshots/en-cv-day.jpg" alt="Interactive CV, day mode" width="800"></p>
+<p align="center"><img src="docs/screenshots/cv-en.jpg" alt="Interactive CV, night mode" width="800"></p>
+<p align="center"><img src="docs/screenshots/cv-day-en.jpg" alt="Interactive CV, day mode" width="800"></p>
 </details>
 
 <details>
 <summary><b>👁️ Lynx eye</b></summary>
 <br>
-<p align="center"><img src="docs/screenshots/en-lynx.jpg" alt="Lynx eye game" width="800"></p>
+<p align="center"><img src="docs/screenshots/lynx-en.jpg" alt="Lynx eye game" width="800"></p>
 </details>
 
 <details>
 <summary><b>📱 On mobile</b></summary>
 <br>
 <p align="center">
-  <img src="docs/screenshots/en-mobile.jpg" alt="Mobile, night mode" width="280">
+  <img src="docs/screenshots/mobile-en.jpg" alt="Mobile, night mode" width="280">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/en-mobile-day.jpg" alt="Mobile, day mode" width="280">
+  <img src="docs/screenshots/mobile-day-en.jpg" alt="Mobile, day mode" width="280">
 </p>
 </details>
 
