@@ -53,7 +53,6 @@
 /* Couleurs de marque : bord teinté + lueur */
 .ft-ico--linkedin{--b:rgba(10,102,194,.85);--g:10,102,194}
 .ft-ico--github{--b:rgba(255,255,255,.3);--g:255,255,255}
-.ft-ico--whatsapp{--b:rgba(37,211,102,.7);--g:37,211,102}
 .ft-ico--email{--b:rgba(255,140,0,.8);--g:255,170,0}
 
 /* Petits écrans : crédit au-dessus, icônes centrées dessous */
